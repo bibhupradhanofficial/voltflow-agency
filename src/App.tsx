@@ -1,30 +1,38 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
+import { supabase } from './lib/supabase';
 import ScannerSection from './components/ScannerSection';
 import { DemoOne } from './components/ui/demo';
+import Auth from './components/Auth';
+import Dashboard from './components/Dashboard';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ArrowRight, 
-  Lightning, 
-  Layout, 
-  TrendUp, 
-  CheckCircle, 
-  Star, 
-  CaretLeft, 
-  CaretRight, 
-  List, 
+import {
+  ArrowRight,
+  Lightning,
+  Layout,
+  TrendUp,
+  CheckCircle,
+  Star,
+  CaretLeft,
+  CaretRight,
+  List,
   X,
   Play,
   ChatCircleText,
   RocketLaunch,
   IdentificationBadge,
   ShieldCheck,
-  Monitor
+  Monitor,
+  UserCircle
 } from '@phosphor-icons/react';
 
-const Navbar = () => {
+const Navbar = ({ session }: { session: any }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const isDashboard = location.pathname === '/dashboard';
+  const isAuthPage = location.pathname === '/login';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,31 +46,42 @@ const Navbar = () => {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'py-4' : 'py-6'}`}>
       <div className="section-container">
         <div className="glass-nav rounded-full px-6 py-2.5 flex items-center justify-between">
-          <div className="flex items-center gap-2 cursor-pointer group" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          <Link to="/" className="flex items-center gap-2 cursor-pointer group">
             <Lightning weight="fill" className="w-6 h-6 text-primary group-hover:scale-110 transition-transform" />
             <span className="font-heading font-bold text-xl tracking-tight text-white">VoltFlow</span>
-          </div>
-          
-          <div className="hidden md:flex items-center gap-10">
-            {['Services', 'Our Work', 'Results'].map((item) => (
-              <a 
-                key={item}
-                href={`#${item.toLowerCase().replace(' ', '-')}`} 
-                className="text-sm font-medium text-text-secondary hover:text-white transition-colors cursor-pointer relative group"
-              >
-                {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            ))}
+          </Link>
+
+          {!isDashboard && !isAuthPage && (
+            <div className="hidden md:flex items-center gap-10">
+              {['Services', 'Our Work', 'Results'].map((item) => (
+                <a
+                  key={item}
+                  href={`#${item.toLowerCase().replace(' ', '-')}`}
+                  className="text-sm font-medium text-text-secondary hover:text-white transition-colors cursor-pointer relative group"
+                >
+                  {item}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+              ))}
+            </div>
+          )}
+
+          <div className="hidden md:flex items-center gap-4">
+            <Link 
+              to={session ? "/dashboard" : "/login"} 
+              className="btn-secondary px-6 py-2.5 text-sm flex items-center gap-2"
+            >
+              <UserCircle size={20} weight="bold" />
+              {session ? 'Portal' : 'Client Login'}
+            </Link>
+            {!isDashboard && (
+              <button className="btn-primary px-6 py-2.5 text-sm">
+                Book a Call
+              </button>
+            )}
           </div>
 
-          <div className="hidden md:flex items-center">
-            <button className="btn-primary px-6 py-2.5 text-sm">
-              Book a Call
-            </button>
-          </div>
-
-          <button 
+          <button
             className="md:hidden text-white cursor-pointer p-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
@@ -75,22 +94,30 @@ const Navbar = () => {
       {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             className="md:hidden absolute top-full left-6 right-6 mt-4 glass-card rounded-2xl p-6 flex flex-col gap-6 shadow-2xl"
           >
             {['Services', 'Our Work', 'Results'].map((item) => (
-              <a 
+              <a
                 key={item}
-                href={`#${item.toLowerCase().replace(' ', '-')}`} 
+                href={`#${item.toLowerCase().replace(' ', '-')}`}
                 className="text-base font-medium text-text-secondary hover:text-white transition-colors cursor-pointer"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {item}
               </a>
             ))}
+            <Link 
+              to={session ? "/dashboard" : "/login"}
+              className="btn-secondary py-4 text-base w-full flex items-center justify-center gap-2"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <UserCircle size={20} weight="bold" />
+              {session ? 'Portal' : 'Client Login'}
+            </Link>
             <button className="btn-primary py-4 text-base w-full">
               Book a Call
             </button>
@@ -106,7 +133,7 @@ const Hero = () => {
     <section className="relative pt-32 pb-20 overflow-hidden">
       {/* Background Glows */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[600px] bg-primary/10 blur-[120px] rounded-full -z-10 pointer-events-none" />
-      
+
       <div className="section-container">
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
           <motion.div
@@ -155,7 +182,7 @@ const Hero = () => {
           </motion.div>
 
           {/* Social Proof Hook */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
@@ -186,15 +213,15 @@ const Hero = () => {
               </div>
             </div>
             <div className="aspect-video bg-surface overflow-hidden group relative">
-              <img 
-                src="/images/hero_mockup.png" 
-                alt="VoltFlow Dashboard" 
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=2426"
+                alt="VoltFlow Dashboard"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
             </div>
           </div>
-          
+
           {/* Floating badges */}
           <motion.div
             animate={{ y: [0, -10, 0] }}
@@ -219,7 +246,7 @@ const LogoTicker = () => {
         </p>
         <div className="flex flex-wrap justify-center gap-12 md:gap-20 items-center opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-500">
           {['Netflix', 'Stripe', 'Airbnb', 'Revolut', 'Coinbase'].map((brand) => (
-             <span key={brand} className="text-2xl font-heading font-black tracking-tighter">{brand}</span>
+            <span key={brand} className="text-2xl font-heading font-black tracking-tighter">{brand}</span>
           ))}
         </div>
       </div>
@@ -287,10 +314,10 @@ const ServicesSection = () => {
 
 const WorkSection = () => {
   const projects = [
-    { title: "Lumina AI", category: "Web Design / SaaS", size: "tall", image: "/images/lumina_ai.png" },
-    { title: "Velocity", category: "Brand Identity", size: "wide", image: "/images/velocity_identity.png" },
-    { title: "Nexus", category: "Mobile App", size: "square", image: "/images/nexus_app.png" },
-    { title: "Aether", category: "E-Commerce", size: "square", image: "/images/aether_ecommerce.png" }
+    { title: "Lumina AI", category: "Web Design / SaaS", size: "tall", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800" },
+    { title: "Velocity", category: "Brand Identity", size: "wide", image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=800" },
+    { title: "Nexus", category: "Mobile App", size: "square", image: "https://images.unsplash.com/photo-1614332287897-cdc485fa562d?auto=format&fit=crop&q=80&w=800" },
+    { title: "Aether", category: "E-Commerce", size: "square", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800" }
   ];
 
   return (
@@ -312,10 +339,10 @@ const WorkSection = () => {
                 project.size === 'tall' ? 'md:row-span-2' : project.size === 'wide' ? 'md:col-span-2' : ''
               }`}
             >
-              <img 
-                src={project.image} 
-                alt={project.title} 
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+              <img
+                src={project.image}
+                alt={project.title}
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
               <div className="absolute inset-0 p-8 flex flex-col justify-end">
@@ -356,7 +383,7 @@ const TestimonialsSection = () => {
               </p>
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-full bg-white/10 overflow-hidden border border-white/20">
-                  <img src="/images/sarah_jenkins_avatar.png" alt="Sarah Jenkins" className="w-full h-full object-cover" />
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200" alt="Sarah Jenkins" className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <p className="font-bold">Sarah Jenkins</p>
@@ -365,7 +392,7 @@ const TestimonialsSection = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="grid grid-cols-2 gap-6">
             <div className="glass-card p-8 rounded-2xl text-center">
               <p className="text-4xl font-heading font-bold text-primary mb-2">40%</p>
@@ -474,32 +501,76 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-text-muted font-medium">
+        <div className="pt-8 border-t border-white/5 flex md:flex-row justify-between items-center gap-4 text-xs text-text-muted font-medium">
           <p>© 2024 VoltFlow Design Agency. All rights reserved.</p>
-          <p>Built with ❤️ by Antigravity</p>
+          <p>Built with ❤️ for Performance</p>
         </div>
       </div>
     </footer>
   );
 };
 
-
-
+const LandingPage = () => (
+  <main>
+    <Hero />
+    <LogoTicker />
+    <ServicesSection />
+    <WorkSection />
+    <ProcessSection />
+    <TestimonialsSection />
+    <ScannerSection />
+    <ContactSection />
+  </main>
+);
 
 export default function App() {
+  const [session, setSession] = useState<any>(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-white selection:bg-primary selection:text-black overflow-x-hidden">
-      <Navbar />
-      <main>
-        <Hero />
-        <LogoTicker />
-        <ServicesSection />
-        <WorkSection />
-        <ProcessSection />
-        <TestimonialsSection />
-        <ScannerSection />
-        <ContactSection />
-      </main>
+      <Navbar session={session} />
+      
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route 
+          path="/login" 
+          element={
+            <div className="pt-32 pb-20 px-6">
+              <Auth onSuccess={() => navigate('/dashboard')} />
+            </div>
+          } 
+        />
+        <Route 
+          path="/dashboard" 
+          element={
+            session ? (
+              <div className="pt-24">
+                <Dashboard />
+              </div>
+            ) : (
+              <div className="pt-32 pb-20 px-6">
+                <Auth onSuccess={() => navigate('/dashboard')} />
+              </div>
+            )
+          } 
+        />
+      </Routes>
+
       <Footer />
     </div>
   );

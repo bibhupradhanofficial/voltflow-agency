@@ -311,8 +311,8 @@ const ScannerSection = () => {
 
       // Update Card Position
       if (state.current.isAnimating && !state.current.isDragging) {
-        if (state.current.velocity > 40) state.current.velocity *= 0.95;
-        else state.current.velocity = 40;
+        if (state.current.velocity > 60) state.current.velocity *= 0.95;
+        else state.current.velocity = 60;
 
         state.current.position += state.current.velocity * state.current.direction * deltaTime;
 
@@ -480,7 +480,7 @@ const ScannerSection = () => {
       if (!state.current.isDragging) return;
       state.current.isDragging = false;
       cardLine.classList.remove("dragging");
-      if (Math.abs(state.current.mouseVelocity) > 40) {
+      if (Math.abs(state.current.mouseVelocity) > 50) {
         state.current.velocity = Math.abs(state.current.mouseVelocity);
         state.current.direction = state.current.mouseVelocity > 0 ? 1 : -1;
         setDirection(state.current.direction);
@@ -542,11 +542,6 @@ const ScannerSection = () => {
 
   return (
     <section className="scanner-section">
-
-      <div className="speed-indicator">
-        Speed: <span>{speed}</span> px/s
-      </div>
-
       <div className="section-header text-center mb-16 px-4">
         <h2 className="text-4xl md:text-6xl font-heading font-bold mb-4">
           No Need to <span className="text-primary italic">Burn</span> Your Credit Card Money.
