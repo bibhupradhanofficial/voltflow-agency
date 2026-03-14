@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import ScannerSection from './components/ScannerSection';
+import { DemoOne } from './components/ui/demo';
+
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ArrowRight, 
@@ -418,23 +421,16 @@ const ProcessSection = () => {
 const ContactSection = () => {
   return (
     <section id="contact" className="py-32 relative">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 blur-[150px] rounded-full -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 blur-[150px] rounded-full -z-10" />
       <div className="section-container text-center max-w-3xl mx-auto">
         <RocketLaunch weight="fill" className="w-16 h-16 text-primary mx-auto mb-10" />
         <h2 className="text-4xl md:text-7xl font-heading font-bold mb-8 tracking-tighter">
           Ready to <span className="text-primary italic">Amp Up</span> Your Brand?
         </h2>
         <p className="text-text-secondary text-lg mb-12">
-          Stop settling for average. Let's build the digital experience your business deserves.
+          Stop settling for average. Choose your preferred way to start the conversation and let's build something extraordinary.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button className="btn-primary px-10 py-5 text-xl">
-            Book a Discovery Call
-          </button>
-          <button className="btn-secondary px-10 py-5 text-xl">
-            Download Pricing
-          </button>
-        </div>
+        <DemoOne />
       </div>
     </section>
   );
@@ -487,41 +483,8 @@ const Footer = () => {
   );
 };
 
-const StickyCTA = () => {
-  const [isVisible, setIsVisible] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsVisible(window.scrollY > 800);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
-  return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.div
-          initial={{ y: 100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-4"
-        >
-          <div className="glass-card rounded-full p-2 flex items-center justify-between shadow-2xl border border-white/20 bg-black/80 backdrop-blur-2xl">
-            <div className="pl-6">
-              <p className="text-white font-bold text-sm">Ready to grow?</p>
-              <p className="text-text-muted text-xs">Book your free call now.</p>
-            </div>
-            <button className="btn-primary py-3 px-6 text-sm">
-              Let's Talk
-              <ArrowRight className="ml-2 w-4 h-4" weight="bold" />
-            </button>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
 
 export default function App() {
   return (
@@ -534,10 +497,10 @@ export default function App() {
         <WorkSection />
         <ProcessSection />
         <TestimonialsSection />
+        <ScannerSection />
         <ContactSection />
       </main>
       <Footer />
-      <StickyCTA />
     </div>
   );
 }
