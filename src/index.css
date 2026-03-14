@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  /* Updated Fonts from Design System */
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Premium Dark Theme Palette (Interpretated from Vibe + Skill Logic) */
+  --color-primary: #BFF549; /* Volt Green */
+  --color-secondary: #1F2937;
+  --color-accent: #BFF549;
+  --color-background: #0D0D0D;
+  --color-surface: #171717;
+  --color-surface-hover: #1f1f1f;
+  
+  /* Text Contrast Standards */
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+  
+  /* Spacing Tokens (8px rhythm) */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+
+  /* Border Radii */
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply selection:bg-primary selection:text-black;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-2xl;
+  }
+
+  .glass-nav {
+    @apply bg-black/40 backdrop-blur-xl border border-white/[0.06];
+  }
+
+  .btn-primary {
+    @apply bg-primary text-[#0D0D0D] font-semibold rounded-full transition-all duration-200 
+           hover:scale-[1.02] active:scale-[0.98] cursor-pointer inline-flex items-center justify-center;
+  }
+
+  .btn-secondary {
+    @apply bg-white/5 border border-white/10 text-white font-semibold rounded-full 
+           transition-all duration-200 hover:bg-white/10 cursor-pointer inline-flex items-center justify-center;
+  }
+
+  .section-container {
+    @apply max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0D0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F2937;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2D3748;
+}
+
+/* Animations */
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
